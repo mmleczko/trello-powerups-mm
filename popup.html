@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script src="https://p.trellocdn.com/power-up.min.js"></script>
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 10px; margin: 0; }
+      input { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 10px; border: 2px solid #dfe1e6; border-radius: 3px; }
+      button { width: 100%; padding: 8px; background-color: #0079bf; color: white; border: none; border-radius: 3px; cursor: pointer; font-weight: bold; }
+      button:hover { background-color: #026aa7; }
+    </style>
+  </head>
+  <body>
+    <input type="number" id="poleIlosc" placeholder="Wpisz cyfry..." />
+    <button id="zapiszBtn">Zapisz</button>
+
+    <script>
+      var t = TrelloPowerUp.iframe();
+
+      // Pobierz zapisaną wcześniej wartość i wpisz do pola, jeśli istnieje
+      t.get('card', 'shared', 'ilosc').then(function(dane) {
+        if(dane) {
+          document.getElementById('poleIlosc').value = dane;
+        }
+      });
+
+      // Zapisz dane do Trello po kliknięciu
+      document.getElementById('zapiszBtn').addEventListener('click', function() {
+        var wartosc = document.getElementById('poleIlosc').value;
+        t.set('card', 'shared', 'ilosc', wartosc).then(function() {
+          t.closePopup(); // Zamknij okienko po zapisie
+        });
+      });
+    </script>
+  </body>
+</html>
