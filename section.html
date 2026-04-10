@@ -27,6 +27,24 @@
       .value { 
         min-width: 40px; text-align: center; 
         font-weight: bold; font-size: 16px; margin: 0 10px;
+        color: #172b4d; /* Zabezpieczenie koloru dla jasnego motywu */
+      }
+
+      /* --- WSPARCIE DLA DARK MODE (CIEMNY MOTYW) --- */
+      @media (prefers-color-scheme: dark) {
+        .counter-container {
+          background: #22272b; /* Ciemnoszare tło pasujące do kart Trello */
+        }
+        button {
+          background-color: #a6c5e229; /* Półprzezroczysty ciemny przycisk */
+          color: #b6c2cf; /* Jasnoszary tekst na przyciskach */
+        }
+        button:hover { 
+          background-color: #a6c5e23d; 
+        }
+        .value {
+          color: #b6c2cf; /* Jasna cyfra, żeby była widoczna na ciemnym tle */
+        }
       }
     </style>
   </head>
@@ -41,27 +59,22 @@
       var t = TrelloPowerUp.iframe();
       var aktualnaIlosc = 0;
 
-      // Funkcja aktualizująca widok i zapisująca do Trello
       function aktualizuj(nowaWartosc) {
-        if (nowaWartosc < 0) return; // Blokada poniżej zera (zabezpieczenie)
+        if (nowaWartosc < 0) return; 
         
         aktualnaIlosc = nowaWartosc;
         document.getElementById('wartoscDisplay').innerText = aktualnaIlosc;
         
-        // Wyłącz przycisk minus, jeśli jest 0
         document.getElementById('btnMinus').disabled = (aktualnaIlosc === 0);
 
-        // Zapis w tle do Trello
         t.set('card', 'shared', 'ilosc', aktualnaIlosc);
       }
 
-      // Inicjalizacja: pobranie zapisanej wartości
       t.get('card', 'shared', 'ilosc').then(function(dane) {
         var startValue = (dane !== undefined && dane !== null) ? parseInt(dane) : 0;
         aktualizuj(startValue);
       });
 
-      // Obsługa kliknięć
       document.getElementById('btnMinus').addEventListener('click', function() {
         if (aktualnaIlosc > 0) {
           aktualizuj(aktualnaIlosc - 1);
